@@ -4,11 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reverse: 1999 - Random Character</title>
+
+<title>REVERSE: 1999 RANDOM</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -84,33 +88,6 @@ button:hover {
   transform: translateY(-2px);
 }
 
-#result {
-  display: none;
-  margin: 30px auto 0;
-  padding: 25px 10px;
-  border-top: 1px solid #62543e;
-}
-
-#name {
-  font-size: 30px;
-  margin: 15px 0;
-}
-
-#type {
-  color: #b99b68;
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-
-.wiki {
-  display: inline-block;
-  margin-top: 15px;
-  color: #d4b77e;
-  text-decoration: none;
-  border-bottom: 1px solid #d4b77e;
-  padding-bottom: 4px;
-}
-
 footer {
   margin-top: 40px;
   color: #766e60;
@@ -121,6 +98,7 @@ footer {
 </head>
 
 <body>
+
 <main class="container">
 
   <div class="small">THE STORM IS COMING</div>
@@ -142,14 +120,9 @@ footer {
 
   <br>
 
-  <button onclick="drawCharacter()">인물 만나기</button>
-
-  <section id="result">
-    <div id="type"></div>
-    <div id="name"></div>
-    <a id="wiki" class="wiki" target="_blank"
-       rel="noopener noreferrer">나무위키에서 확인하기 ↗</a>
-  </section>
+  <button type="button" id="drawButton">
+    인물 만나기
+  </button>
 
   <footer>
     FAN-MADE PROJECT · BY FRILL333
@@ -158,58 +131,93 @@ footer {
 </main>
 
 <script>
-  
+
+// 캐릭터 목록
 const characters = [
+
   {
     name: "뉴바벨",
     type: "플레이어블",
     url: "https://namu.wiki/w/뉴바벨"
   },
+
   {
     name: "이터니티",
     type: "플레이어블",
-    url: "https://namu.wiki/w/이터니티(리버스: 1999)"
+    url: "https://namu.wiki/w/이터니티(리버스:1999)"
   },
+
   {
     name: "피클즈",
     type: "플레이어블",
     url: "https://namu.wiki/w/피클즈"
   },
+
   {
     name: "소네트",
     type: "플레이어블",
-    url: "https://namu.wiki/w/소네트(리버스: 1999)"
+    url: "https://namu.wiki/w/소네트(리버스:1999)"
   },
+
   {
     name: "디케",
     type: "플레이어블",
-    url: "https://namu.wiki/w/디케(리버스: 1999)"
+    url: "https://namu.wiki/w/디케(리버스:1999)"
   },
+
   {
     name: "보이저",
     type: "플레이어블",
     url: "https://namu.wiki/w/보이저"
   }
 
-  // NPC는 나중에 이 아래에 추가할 수 있어.
+  // NPC와 나머지 등장인물은 여기에 추가
+
 ];
 
+
+// 랜덤 추첨
 function drawCharacter() {
-  const category = document.getElementById("category").value;
+
+  const category =
+    document.getElementById("category").value;
 
   const pool = category === "all"
     ? characters
-    : characters.filter(c => c.type === category);
+    : characters.filter(character =>
+        character.type === category
+      );
 
   if (pool.length === 0) {
-    alert("아직 등록된 인물이 없습니다.");
+    alert("해당 분류에 등록된 인물이 없습니다.");
     return;
   }
 
-  const character = pool[
-    Math.floor(Math.random() * pool.length)
-  ];
+  const randomIndex =
+    Math.floor(Math.random() * pool.length);
 
-  window.open(character.url, "_blank", "noopener");
+  const selected = pool[randomIndex];
+
+  // 나무위키 새 탭 열기
+  const newTab = window.open(
+    selected.url,
+    "_blank"
+  );
+
+  // 팝업 차단 여부 확인
+  if (!newTab) {
+    alert("새 탭이 차단되었어요. 브라우저의 팝업 허용을 확인해 주세요.");
+  }
+
 }
+
+
+// 버튼 연결
+document
+  .getElementById("drawButton")
+  .addEventListener("click", drawCharacter);
+
 </script>
+
+</body>
+</html>
