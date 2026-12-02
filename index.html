@@ -79,60 +79,118 @@
     <footer>FAN-MADE PROJECT · BY FRILL333</footer>
   </div>
 
-  <script>
-    // 플레이어블과 NPC를 모두 이 목록에 추가하면 됩니다.
-    const characters = [
-      {
-        name: "뉴바벨",
-        url: "https://namu.wiki/w/뉴바벨"
-      },
-      {
-        name: "이터니티",
-        url: "https://namu.wiki/w/이터니티"
-      },
-      {
-        name: "피클즈",
-        url: "https://namu.wiki/w/피클즈"
-      },
-      {
-        name: "소네트",
-        url: "https://namu.wiki/w/소네트"
-      },
-      {
-        name: "디케",
-        url: "https://namu.wiki/w/디케"
-      },
-      {
-        name: "보이저",
-        url: "https://namu.wiki/w/보이저"
-      }
+<script>
+  const wiki = "https://namu.wiki/w/";
 
-      // NPC를 추가할 때는 아래 형식으로 작성하세요.
-      // ,
-      // {
-      //   name: "NPC 이름",
-      //   url: "해당 나무위키 문서 주소"
-      // }
+  // 문서 주소 만들기
+  function article(name) {
+    return wiki + encodeURIComponent(name);
+  }
+
+  // 등장인물 문서의 스토리별 위치
+  const peoplePage = article("리버스: 1999/등장인물");
+
+  function story(section) {
+    return peoplePage + "#s-" + section;
+  }
+
+  // 플레이어블 캐릭터
+  const playable = [
+    "뉴바벨", "이터니티", "피클즈", "갈라보나",
+    "곡랑", "제멜바이스", "파투투", "레콜레타",
+    "센티널", "루부스카", "미스 스트레인저",
+    "코펠리아", "에버에코", "코너스톤",
+    "소네트", "네크롤로지스트", "벌룬 파티",
+    "호러피디아", "울루", "슬라우치 햇",
+    "네임데이", "무아상", "크리스탈로",
+    "보이저", "릴리아", "레굴루스", "투스 페어리",
+    "37", "에즈라", "윈드송", "플러터 페이지",
+    "바르카롤라", "양월", "키페리나",
+    "마틸다", "찰리", "블로니", "예니세이",
+    "로렐라이", "APPLe", "올리버 포그",
+    "TTT", "에릭", "광대", "스푸트니크",
+    "에일리언 T", "드루비스", "A 나이트",
+    "소더비", "센츄리온", "안안 리",
+    "메디슨 포켓", "멜라니아", "마커스",
+    "스파토데아", "6", "카카니아", "이졸데",
+    "갈천", "빌라", "머큐리아", "아르고스",
+    "튜즈데이", "로페라", "윌로우", "누아르",
+    "히사베스", "코르부스", "베릴", "브룸",
+    "마샤", "노사전", "정화광", "라모나",
+    "리아논", "디케", "테넌트", "클릭",
+    "디거스", "칸지라", "데저트 플란넬",
+    "아브구스트", "버디 페어차일드", "닉 보텀",
+    "이글", "겨울", "바니바니", "레이비스",
+    "폴터가이스트", "노초결", "라 수르스",
+    "레일라니", "리사&루이스", "다그닥 달리",
+    "어니언", "문", "J", "몰디르", "이고르",
+    "사츠키", "바바라", "파비아", "루시",
+    "울리히", "카론", "로거헤드", "화이트 럼",
+    "파이오니어", "미스 라디오", "알레프",
+    "이니그마", "던컨", "알렉시오스", "노라"
+  ];
+
+  // NPC 개별 목록
+  // 개인 문서가 없는 인물은 등장 챕터로 연결
+  const npc = [
+    { name: "슈나이더", url: article("슈나이더") },
+    { name: "카슨", url: article("카슨") },
+    { name: "마리안", url: story("3.2.1") },
+    { name: "토미", url: story("3.2.1") },
+
+    { name: "이사벨라", url: story("3.2.2") },
+    { name: "고리", url: story("3.2.2") },
+
+    { name: "버나드", url: story("3.2.3") },
+    { name: "카츠", url: story("3.2.3") },
+
+    { name: "소피아", url: article("소피아") },
+    { name: "210", url: story("3.2.4") },
+    { name: "888", url: story("3.2.4") },
+    { name: "77", url: story("3.2.4") },
+
+    { name: "하인리히", url: article("하인리히") },
+    { name: "칼", url: story("3.2.5") },
+    { name: "닥터 슈바르츠", url: story("3.2.5") },
+    { name: "일리치", url: story("3.2.5") },
+    { name: "테오필 폰 디터스도르프", url: story("3.2.5") },
+    { name: "트리스타 폰 디터스도르프", url: story("3.2.5") },
+    { name: "에반젤린 폰 디터스도르프", url: story("3.2.5") },
+
+    // 주요 집단 NPC
+    { name: "팍스 하우스 인물", url: story("3.1.1") },
+    { name: "성 파블로프 재단 인물", url: story("3.1.1.1") },
+    { name: "제1 방어선 학교 인물", url: story("3.1.1.2") },
+    { name: "라플라스 과학 연구 센터 인물", url: story("3.1.1.3") },
+    { name: "로렌츠 연구소 인물", url: story("3.1.1.4") },
+    { name: "제노 인물", url: story("3.1.1.5") },
+    { name: "재건의 손 인물", url: story("3.1.2") },
+    { name: "아페이론 학파 인물", url: story("3.1.3") },
+    { name: "UTTU 인물", url: story("3.1.4") }
+  ];
+
+  // 모든 인물 합치기
+  const characters = [
+    ...playable.map(name => ({
+      name,
+      url: article(name)
+    })),
+    ...npc
+  ];
+
+  // 중복 제거
+  const uniqueCharacters = [
+    ...new Map(
+      characters.map(person => [person.name, person])
+    ).values()
+  ];
+
+  // 랜덤 선택
+  const selected =
+    uniqueCharacters[
+      Math.floor(Math.random() * uniqueCharacters.length)
     ];
 
-    const drawButton = document.getElementById("drawButton");
-
-    drawButton.addEventListener("click", function () {
-      const randomIndex = Math.floor(
-        Math.random() * characters.length
-      );
-
-      const selectedCharacter = characters[randomIndex];
-
-      // 새 탭으로 선택된 인물의 문서 열기
-      const newTab = window.open("about:blank", "_blank");
-
-      if (newTab) {
-        newTab.location.href = selectedCharacter.url;
-      } else {
-        alert("팝업이 차단되었어요. 브라우저에서 팝업을 허용해주세요.");
-      }
-    });
-  </script>
-</body>
-</html>
+  // 사이트에 접속하면 바로 이동
+  window.location.replace(selected.url);
+</script>
