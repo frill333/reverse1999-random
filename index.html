@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reverse: 1999 - Random Character</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #171b20;
+  color: #e8dfca;
+  font-family: 'Gowun Batang', serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 620px;
+  border: 1px solid #8e7651;
+  padding: 45px 28px;
+  text-align: center;
+  background: #20252a;
+  box-shadow: 0 0 35px #0008;
+}
+
+.small {
+  color: #b99b68;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 42px);
+  margin: 22px 0 8px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #a99e8a;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.line {
+  width: 65%;
+  height: 1px;
+  background: #8e7651;
+  margin: 30px auto;
+}
+
+select {
+  background: #171b20;
+  color: #e8dfca;
+  border: 1px solid #8e7651;
+  padding: 12px;
+  font-family: inherit;
+  width: 100%;
+  max-width: 250px;
+  margin-bottom: 24px;
+}
+
+button {
+  background: #9c8055;
+  color: #171b20;
+  border: none;
+  padding: 15px 28px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #d0b78a;
+  transform: translateY(-2px);
+}
+
+#result {
+  display: none;
+  margin: 30px auto 0;
+  padding: 25px 10px;
+  border-top: 1px solid #62543e;
+}
+
+#name {
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+#type {
+  color: #b99b68;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.wiki {
+  display: inline-block;
+  margin-top: 15px;
+  color: #d4b77e;
+  text-decoration: none;
+  border-bottom: 1px solid #d4b77e;
+  padding-bottom: 4px;
+}
+
+footer {
+  margin-top: 40px;
+  color: #766e60;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <div class="small">THE STORM IS COMING</div>
+
+  <h1>REVERSE: 1999</h1>
+
+  <div class="subtitle">
+    RANDOM CHARACTER GENERATOR<br>
+    당신의 다음 인연은 누구일까요?
+  </div>
+
+  <div class="line"></div>
+
+  <select id="category">
+    <option value="all">ALL CHARACTERS</option>
+    <option value="플레이어블">PLAYABLE</option>
+    <option value="NPC">NPC</option>
+  </select>
+
+  <br>
+
+  <button onclick="drawCharacter()">인물 만나기</button>
+
+  <section id="result">
+    <div id="type"></div>
+    <div id="name"></div>
+    <a id="wiki" class="wiki" target="_blank"
+       rel="noopener noreferrer">나무위키에서 확인하기 ↗</a>
+  </section>
+
+  <footer>
+    FAN-MADE PROJECT · BY FRILL333
+  </footer>
+
+</main>
+
+<script>
+const characters = [
+  { name: "뉴바벨", type: "플레이어블", wiki: "뉴바벨" },
+  { name: "이터니티", type: "플레이어블", wiki: "이터니티(리버스: 1999)" },
+  { name: "피클즈", type: "플레이어블", wiki: "피클즈" },
+  { name: "소네트", type: "플레이어블", wiki: "소네트(리버스: 1999)" },
+  { name: "디케", type: "플레이어블", wiki: "디케(리버스: 1999)" },
+  { name: "보이저", type: "플레이어블", wiki: "보이저(리버스: 1999)" }
+];
+
+function drawCharacter() {
+  const category = document.getElementById("category").value;
+
+  const pool = category === "all"
+    ? characters
+    : characters.filter(c => c.type === category);
+
+  if (pool.length === 0) {
+    alert("아직 이 분류에 등록된 인물이 없습니다.");
+    return;
+  }
+
+  const character = pool[Math.floor(Math.random() * pool.length)];
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("name").textContent = character.name;
+  document.getElementById("type").textContent = character.type;
+
+  document.getElementById("wiki").href =
+    "https://namu.wiki/w/" + encodeURIComponent(character.wiki);
+}
+</script>
+
+</body>
+</html>
