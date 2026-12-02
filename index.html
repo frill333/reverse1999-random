@@ -2,222 +2,137 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REVERSE: 1999 RANDOM</title>
 
-<title>REVERSE: 1999 RANDOM</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #171714;
+      color: #e8dfc8;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
 
-* {
-  box-sizing: border-box;
-}
+    .container {
+      width: 90%;
+      max-width: 600px;
+      padding: 50px 25px;
+      border: 1px solid #8d794c;
+      background: #201f1a;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #171b20;
-  color: #e8dfca;
-  font-family: 'Gowun Batang', serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-}
+    h1 {
+      font-size: 38px;
+      letter-spacing: 5px;
+      margin-bottom: 12px;
+    }
 
-.container {
-  width: 100%;
-  max-width: 620px;
-  border: 1px solid #8e7651;
-  padding: 45px 28px;
-  text-align: center;
-  background: #20252a;
-  box-shadow: 0 0 35px #0008;
-}
+    p {
+      color: #b9aa83;
+      letter-spacing: 2px;
+      font-size: 13px;
+      margin-bottom: 45px;
+    }
 
-.small {
-  color: #b99b68;
-  letter-spacing: 5px;
-  font-size: 12px;
-}
+    button {
+      padding: 17px 40px;
+      border: 1px solid #b49a60;
+      background: transparent;
+      color: #e8dfc8;
+      font-size: 16px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
 
-h1 {
-  font-size: clamp(28px, 6vw, 42px);
-  margin: 22px 0 8px;
-  letter-spacing: 2px;
-}
+    button:hover {
+      background: #b49a60;
+      color: #171714;
+    }
 
-.subtitle {
-  color: #a99e8a;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.line {
-  width: 65%;
-  height: 1px;
-  background: #8e7651;
-  margin: 30px auto;
-}
-
-select {
-  background: #171b20;
-  color: #e8dfca;
-  border: 1px solid #8e7651;
-  padding: 12px;
-  font-family: inherit;
-  width: 100%;
-  max-width: 250px;
-  margin-bottom: 24px;
-}
-
-button {
-  background: #9c8055;
-  color: #171b20;
-  border: none;
-  padding: 15px 28px;
-  font-family: inherit;
-  font-size: 15px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-button:hover {
-  background: #d0b78a;
-  transform: translateY(-2px);
-}
-
-footer {
-  margin-top: 40px;
-  color: #766e60;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-</style>
+    footer {
+      margin-top: 55px;
+      color: #756b53;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+  </style>
 </head>
 
 <body>
+  <div class="container">
+    <h1>REVERSE: 1999</h1>
+    <p>RANDOM CHARACTER GENERATOR</p>
 
-<main class="container">
+    <button id="drawButton">인물 만나기</button>
 
-  <div class="small">THE STORM IS COMING</div>
-
-  <h1>REVERSE: 1999</h1>
-
-  <div class="subtitle">
-    RANDOM CHARACTER GENERATOR<br>
-    당신의 다음 인연은 누구일까요?
+    <footer>FAN-MADE PROJECT · BY FRILL333</footer>
   </div>
 
-  <div class="line"></div>
+  <script>
+    // 플레이어블과 NPC를 모두 이 목록에 추가하면 됩니다.
+    const characters = [
+      {
+        name: "뉴바벨",
+        url: "https://namu.wiki/w/뉴바벨"
+      },
+      {
+        name: "이터니티",
+        url: "https://namu.wiki/w/이터니티"
+      },
+      {
+        name: "피클즈",
+        url: "https://namu.wiki/w/피클즈"
+      },
+      {
+        name: "소네트",
+        url: "https://namu.wiki/w/소네트"
+      },
+      {
+        name: "디케",
+        url: "https://namu.wiki/w/디케"
+      },
+      {
+        name: "보이저",
+        url: "https://namu.wiki/w/보이저"
+      }
 
-  <select id="category">
-    <option value="all">ALL CHARACTERS</option>
-    <option value="플레이어블">PLAYABLE</option>
-    <option value="NPC">NPC</option>
-  </select>
+      // NPC를 추가할 때는 아래 형식으로 작성하세요.
+      // ,
+      // {
+      //   name: "NPC 이름",
+      //   url: "해당 나무위키 문서 주소"
+      // }
+    ];
 
-  <br>
+    const drawButton = document.getElementById("drawButton");
 
-  <button type="button" id="drawButton">
-    인물 만나기
-  </button>
-
-  <footer>
-    FAN-MADE PROJECT · BY FRILL333
-  </footer>
-
-</main>
-
-<script>
-
-// 캐릭터 목록
-const characters = [
-
-  {
-    name: "뉴바벨",
-    type: "플레이어블",
-    url: "https://namu.wiki/w/뉴바벨"
-  },
-
-  {
-    name: "이터니티",
-    type: "플레이어블",
-    url: "https://namu.wiki/w/이터니티(리버스:1999)"
-  },
-
-  {
-    name: "피클즈",
-    type: "플레이어블",
-    url: "https://namu.wiki/w/피클즈"
-  },
-
-  {
-    name: "소네트",
-    type: "플레이어블",
-    url: "https://namu.wiki/w/소네트(리버스:1999)"
-  },
-
-  {
-    name: "디케",
-    type: "플레이어블",
-    url: "https://namu.wiki/w/디케(리버스:1999)"
-  },
-
-  {
-    name: "보이저",
-    type: "플레이어블",
-    url: "https://namu.wiki/w/보이저"
-  }
-
-  // NPC와 나머지 등장인물은 여기에 추가
-
-];
-
-
-// 랜덤 추첨
-function drawCharacter() {
-
-  const category =
-    document.getElementById("category").value;
-
-  const pool = category === "all"
-    ? characters
-    : characters.filter(character =>
-        character.type === category
+    drawButton.addEventListener("click", function () {
+      const randomIndex = Math.floor(
+        Math.random() * characters.length
       );
 
-  if (pool.length === 0) {
-    alert("해당 분류에 등록된 인물이 없습니다.");
-    return;
-  }
+      const selectedCharacter = characters[randomIndex];
 
-  const randomIndex =
-    Math.floor(Math.random() * pool.length);
+      // 새 탭으로 선택된 인물의 문서 열기
+      const newTab = window.open("about:blank", "_blank");
 
-  const selected = pool[randomIndex];
-
-  // 나무위키 새 탭 열기
-  const newTab = window.open(
-    selected.url,
-    "_blank"
-  );
-
-  // 팝업 차단 여부 확인
-  if (!newTab) {
-    alert("새 탭이 차단되었어요. 브라우저의 팝업 허용을 확인해 주세요.");
-  }
-
-}
-
-
-// 버튼 연결
-document
-  .getElementById("drawButton")
-  .addEventListener("click", drawCharacter);
-
-</script>
-
+      if (newTab) {
+        newTab.location.href = selectedCharacter.url;
+      } else {
+        alert("팝업이 차단되었어요. 브라우저에서 팝업을 허용해주세요.");
+      }
+    });
+  </script>
 </body>
 </html>
