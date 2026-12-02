@@ -158,13 +158,40 @@ footer {
 </main>
 
 <script>
+  
 const characters = [
-  { name: "뉴바벨", type: "플레이어블", wiki: "뉴바벨" },
-  { name: "이터니티", type: "플레이어블", wiki: "이터니티(리버스: 1999)" },
-  { name: "피클즈", type: "플레이어블", wiki: "피클즈" },
-  { name: "소네트", type: "플레이어블", wiki: "소네트(리버스: 1999)" },
-  { name: "디케", type: "플레이어블", wiki: "디케(리버스: 1999)" },
-  { name: "보이저", type: "플레이어블", wiki: "보이저(리버스: 1999)" }
+  {
+    name: "뉴바벨",
+    type: "플레이어블",
+    url: "https://namu.wiki/w/뉴바벨"
+  },
+  {
+    name: "이터니티",
+    type: "플레이어블",
+    url: "https://namu.wiki/w/이터니티(리버스: 1999)"
+  },
+  {
+    name: "피클즈",
+    type: "플레이어블",
+    url: "https://namu.wiki/w/피클즈"
+  },
+  {
+    name: "소네트",
+    type: "플레이어블",
+    url: "https://namu.wiki/w/소네트(리버스: 1999)"
+  },
+  {
+    name: "디케",
+    type: "플레이어블",
+    url: "https://namu.wiki/w/디케(리버스: 1999)"
+  },
+  {
+    name: "보이저",
+    type: "플레이어블",
+    url: "https://namu.wiki/w/보이저"
+  }
+
+  // NPC는 나중에 이 아래에 추가할 수 있어.
 ];
 
 function drawCharacter() {
@@ -175,20 +202,13 @@ function drawCharacter() {
     : characters.filter(c => c.type === category);
 
   if (pool.length === 0) {
-    alert("아직 이 분류에 등록된 인물이 없습니다.");
+    alert("아직 등록된 인물이 없습니다.");
     return;
   }
 
-  const character = pool[Math.floor(Math.random() * pool.length)];
+  const character = pool[
+    Math.floor(Math.random() * pool.length)
+  ];
 
-  document.getElementById("result").style.display = "block";
-  document.getElementById("name").textContent = character.name;
-  document.getElementById("type").textContent = character.type;
-
-  document.getElementById("wiki").href =
-    "https://namu.wiki/w/" + encodeURIComponent(character.wiki);
+  window.open(character.url, "_blank", "noopener");
 }
-</script>
-
-</body>
-</html>
